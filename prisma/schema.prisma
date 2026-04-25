@@ -1,0 +1,519 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Users & Auth ────────────────────────────────────────────────────────────
+
+model User {
+  id                 String    @id @default(cuid())
+  name               String
+  email              String    @unique
+  username           String    @unique
+  passwordHash       String
+  role               String    @default("STAFF")
+  isActive           Boolean   @default(true)
+  mustChangePassword Boolean   @default(false)
+  phone              String?
+  avatar             String?
+  lastLoginAt        DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  tenant          Tenant?
+  auditLogs       AuditLog[]
+  maintenanceReqs MaintenanceRequest[] @relation("CreatedBy")
+  assignedWork    MaintenanceRequest[] @relation("AssignedTo")
+
+  @@index([email])
+  @@index([username])
+  @@index([role])
+}
+
+// ─── Properties ──────────────────────────────────────────────────────────────
+
+model Property {
+  id           String   @id @default(cuid())
+  name         String
+  description  String?
+  address      String
+  city         String
+  district     String?
+  country      String   @default("Saudi Arabia")
+  locationUrl  String?
+  status       String   @default("ACTIVE")
+  propertyType String   @default("Residential")
+  totalUnits   Int      @default(0)
+  yearBuilt    Int?
+  notes        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  units               Unit[]
+  documents           Document[]                     @relation("PropertyDocuments")
+  maintenanceReqs     MaintenanceRequest[]
+  preventiveSchedules PreventiveMaintenanceSchedule[]
+  payments            Payment[]
+  stakeholderShares   StakeholderShare[]
+  distributions       ProfitDistribution[]
+
+  @@index([status])
+}
+
+// ─── Units ───────────────────────────────────────────────────────────────────
+
+model Unit {
+  id         String   @id @default(cuid())
+  propertyId String
+  unitNumber String
+  floor      Int?
+  area       Float?
+  bedrooms   Int?
+  bathrooms  Int?
+  unitType   String   @default("Apartment")
+  status     String   @default("VACANT")
+  rentAmount Float    @default(0)
+  notes      String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  property        Property             @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  tenants         Tenant[]
+  contracts       Contract[]
+  payments        Payment[]
+  maintenanceReqs MaintenanceRequest[]
+  documents       Document[]           @relation("UnitDocuments")
+
+  @@unique([propertyId, unitNumber])
+  @@index([propertyId])
+  @@index([status])
+}
+
+// ─── Tenants ─────────────────────────────────────────────────────────────────
+
+model Tenant {
+  id               String    @id @default(cuid())
+  userId           String?   @unique
+  propertyId       String?
+  unitId           String?
+  name             String
+  nationalId       String    @unique
+  phone            String
+  email            String?
+  emergencyContact String?
+  moveInDate       DateTime?
+  moveOutDate      DateTime?
+  isActive         Boolean   @default(true)
+  notes            String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  user            User?            @relation(fields: [userId], references: [id])
+  unit            Unit?            @relation(fields: [unitId], references: [id])
+  contracts       Contract[]
+  payments        Payment[]
+  occupants       TenantOccupant[]
+  maintenanceReqs MaintenanceRequest[]
+  documents       Document[]       @relation("TenantDocuments")
+
+  @@index([unitId])
+  @@index([nationalId])
+  @@index([isActive])
+}
+
+model TenantOccupant {
+  id           String   @id @default(cuid())
+  tenantId     String
+  name         String
+  relationship String
+  nationalId   String?
+  phone        String?
+  createdAt    DateTime @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+}
+
+// ─── Contracts ───────────────────────────────────────────────────────────────
+
+model Contract {
+  id              String   @id @default(cuid())
+  tenantId        String
+  unitId          String
+  startDate       DateTime
+  endDate         DateTime
+  rentAmount      Float
+  paymentSchedule String   @default("Monthly")
+  depositAmount   Float    @default(0)
+  isActive        Boolean  @default(true)
+  ejarContractNo  String?
+  notes           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  tenant    Tenant     @relation(fields: [tenantId], references: [id])
+  unit      Unit       @relation(fields: [unitId], references: [id])
+  documents Document[] @relation("ContractDocuments")
+  payments  Payment[]
+  reminders Reminder[]
+
+  @@index([tenantId])
+  @@index([unitId])
+  @@index([isActive])
+}
+
+// ─── Payments ────────────────────────────────────────────────────────────────
+
+model Payment {
+  id            String    @id @default(cuid())
+  tenantId      String
+  unitId        String
+  propertyId    String
+  contractId    String?
+  amount        Float
+  period        String
+  dueDate       DateTime
+  paidDate      DateTime?
+  status        String    @default("PENDING")
+  paymentMethod String?
+  referenceNo   String?
+  notes         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  tenant    Tenant     @relation(fields: [tenantId], references: [id])
+  unit      Unit       @relation(fields: [unitId], references: [id])
+  property  Property   @relation(fields: [propertyId], references: [id])
+  contract  Contract?  @relation(fields: [contractId], references: [id])
+  documents Document[] @relation("PaymentDocuments")
+
+  @@index([tenantId])
+  @@index([unitId])
+  @@index([propertyId])
+  @@index([status])
+  @@index([dueDate])
+}
+
+// ─── Maintenance ─────────────────────────────────────────────────────────────
+
+model MaintenanceCategory {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+  color       String   @default("#be7d47")
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  requests MaintenanceRequest[]
+}
+
+model MaintenanceRequest {
+  id            String    @id @default(cuid())
+  propertyId    String
+  unitId        String?
+  tenantId      String?
+  categoryId    String
+  createdById   String
+  assignedToId  String?
+  title         String
+  description   String
+  priority      String    @default("MEDIUM")
+  status        String    @default("NEW")
+  estimatedCost Float?
+  actualCost    Float?
+  vendorName    String?
+  scheduledDate DateTime?
+  completedDate DateTime?
+  notes         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  property   Property            @relation(fields: [propertyId], references: [id])
+  unit       Unit?               @relation(fields: [unitId], references: [id])
+  tenant     Tenant?             @relation(fields: [tenantId], references: [id])
+  category   MaintenanceCategory @relation(fields: [categoryId], references: [id])
+  createdBy  User                @relation("CreatedBy", fields: [createdById], references: [id])
+  assignedTo User?               @relation("AssignedTo", fields: [assignedToId], references: [id])
+  documents  Document[]          @relation("MaintenanceDocuments")
+
+  @@index([propertyId])
+  @@index([unitId])
+  @@index([tenantId])
+  @@index([status])
+  @@index([priority])
+}
+
+// ─── Preventive Maintenance ───────────────────────────────────────────────────
+
+model PreventiveMaintenanceSchedule {
+  id            String    @id @default(cuid())
+  propertyId    String
+  title         String
+  description   String?
+  frequency     String
+  customDays    Int?
+  nextDueDate   DateTime
+  lastDoneDate  DateTime?
+  estimatedCost Float?
+  vendorName    String?
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  property   Property    @relation(fields: [propertyId], references: [id])
+  workOrders WorkOrder[]
+
+  @@index([propertyId])
+  @@index([nextDueDate])
+}
+
+model WorkOrder {
+  id            String    @id @default(cuid())
+  scheduleId    String
+  title         String
+  description   String?
+  status        String    @default("SCHEDULED")
+  scheduledDate DateTime
+  completedDate DateTime?
+  actualCost    Float?
+  notes         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  schedule  PreventiveMaintenanceSchedule @relation(fields: [scheduleId], references: [id])
+  documents Document[]                    @relation("WorkOrderDocuments")
+
+  @@index([scheduleId])
+  @@index([status])
+  @@index([scheduledDate])
+}
+
+// ─── Stakeholders ─────────────────────────────────────────────────────────────
+
+model Stakeholder {
+  id          String   @id @default(cuid())
+  name        String
+  email       String?
+  phone       String?
+  nationalId  String?
+  bankName    String?
+  bankAccount String?
+  ibanNumber  String?
+  notes       String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  shares    StakeholderShare[]
+  receipts  DistributionReceipt[]
+  documents Document[]           @relation("StakeholderDocuments")
+
+  @@index([isActive])
+}
+
+model StakeholderShare {
+  id            String   @id @default(cuid())
+  stakeholderId String
+  propertyId    String
+  percentage    Float
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  stakeholder Stakeholder @relation(fields: [stakeholderId], references: [id])
+  property    Property    @relation(fields: [propertyId], references: [id])
+
+  @@unique([stakeholderId, propertyId])
+  @@index([stakeholderId])
+  @@index([propertyId])
+}
+
+// ─── Profit Distributions ─────────────────────────────────────────────────────
+
+model ProfitDistribution {
+  id           String    @id @default(cuid())
+  propertyId   String?
+  periodStart  DateTime
+  periodEnd    DateTime
+  totalIncome  Float
+  totalExpenses Float
+  netProfit    Float
+  frequency    String
+  status       String    @default("PENDING")
+  releasedAt   DateTime?
+  notes        String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  property  Property?             @relation(fields: [propertyId], references: [id])
+  receipts  DistributionReceipt[]
+  documents Document[]            @relation("DistributionDocuments")
+
+  @@index([propertyId])
+  @@index([status])
+  @@index([periodStart])
+}
+
+model DistributionReceipt {
+  id             String    @id @default(cuid())
+  distributionId String
+  stakeholderId  String
+  sharePercentage Float
+  shareAmount    Float
+  isPaid         Boolean   @default(false)
+  paidAt         DateTime?
+  referenceNo    String?
+  notes          String?
+  createdAt      DateTime  @default(now())
+
+  distribution ProfitDistribution @relation(fields: [distributionId], references: [id])
+  stakeholder  Stakeholder        @relation(fields: [stakeholderId], references: [id])
+  documents    Document[]         @relation("ReceiptDocuments")
+
+  @@index([distributionId])
+  @@index([stakeholderId])
+}
+
+// ─── Reminders ────────────────────────────────────────────────────────────────
+
+model Reminder {
+  id            String    @id @default(cuid())
+  contractId    String
+  daysBeforeDue Int       @default(3)
+  reminderDate  DateTime?
+  isRepeating   Boolean   @default(false)
+  repeatRule    String?
+  status        String    @default("ACTIVE")
+  lastSentAt    DateTime?
+  message       String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  contract Contract         @relation(fields: [contractId], references: [id])
+  history  ReminderHistory[]
+
+  @@index([contractId])
+  @@index([status])
+}
+
+model ReminderHistory {
+  id         String   @id @default(cuid())
+  reminderId String
+  sentAt     DateTime @default(now())
+  method     String
+  recipient  String
+  message    String
+  success    Boolean  @default(true)
+  error      String?
+
+  reminder Reminder @relation(fields: [reminderId], references: [id])
+
+  @@index([reminderId])
+}
+
+// ─── Documents / File Storage ─────────────────────────────────────────────────
+
+model Document {
+  id             String   @id @default(cuid())
+  name           String
+  originalName   String
+  mimeType       String
+  size           Int
+  path           String
+  category       String
+  description    String?
+  uploadedById   String?
+  createdAt      DateTime @default(now())
+
+  propertyId     String?
+  unitId         String?
+  tenantId       String?
+  contractId     String?
+  paymentId      String?
+  maintenanceId  String?
+  workOrderId    String?
+  stakeholderId  String?
+  distributionId String?
+  receiptId      String?
+
+  property     Property?            @relation("PropertyDocuments", fields: [propertyId], references: [id])
+  unit         Unit?                @relation("UnitDocuments", fields: [unitId], references: [id])
+  tenant       Tenant?              @relation("TenantDocuments", fields: [tenantId], references: [id])
+  contract     Contract?            @relation("ContractDocuments", fields: [contractId], references: [id])
+  payment      Payment?             @relation("PaymentDocuments", fields: [paymentId], references: [id])
+  maintenance  MaintenanceRequest?  @relation("MaintenanceDocuments", fields: [maintenanceId], references: [id])
+  workOrder    WorkOrder?           @relation("WorkOrderDocuments", fields: [workOrderId], references: [id])
+  stakeholder  Stakeholder?         @relation("StakeholderDocuments", fields: [stakeholderId], references: [id])
+  distribution ProfitDistribution?  @relation("DistributionDocuments", fields: [distributionId], references: [id])
+  receipt      DistributionReceipt? @relation("ReceiptDocuments", fields: [receiptId], references: [id])
+
+  @@index([propertyId])
+  @@index([tenantId])
+  @@index([uploadedById])
+}
+
+// ─── Backups ──────────────────────────────────────────────────────────────────
+
+model Backup {
+  id        String   @id @default(cuid())
+  filename  String
+  path      String
+  size      Int      @default(0)
+  type      String   @default("manual")
+  status    String   @default("COMPLETED")
+  error     String?
+  createdAt DateTime @default(now())
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model BackupSetting {
+  id         String    @id @default(cuid())
+  frequency  String    @default("weekly")
+  customCron String?
+  isEnabled  Boolean   @default(true)
+  lastRunAt  DateTime?
+  nextRunAt  DateTime?
+  updatedAt  DateTime  @updatedAt
+}
+
+// ─── Audit Logs ───────────────────────────────────────────────────────────────
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  action    String
+  entity    String
+  entityId  String?
+  details   String?
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([action])
+  @@index([entity])
+  @@index([createdAt])
+}
+
+// ─── Reports ──────────────────────────────────────────────────────────────────
+
+model Report {
+  id              String   @id @default(cuid())
+  name            String
+  type            String
+  filters         String
+  filePath        String?
+  generatedById   String?
+  createdAt       DateTime @default(now())
+
+  @@index([type])
+  @@index([generatedById])
+}
