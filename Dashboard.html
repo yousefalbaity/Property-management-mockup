@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – Albaity Family Property Management</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-sans">
+
+<!-- Sidebar -->
+<div class="w-64 bg-gray-900 text-white flex flex-col min-h-screen fixed left-0 top-0 z-30">
+  <div class="p-4 border-b border-gray-700">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">A</div>
+      <span class="font-semibold text-sm">Albaity Properties</span>
+    </div>
+  </div>
+  <nav class="flex-1 py-4 px-2 overflow-y-auto">
+    <a href="Dashboard.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium bg-indigo-600 text-white mb-1">
+      <span>📊</span> Dashboard
+    </a>
+    <a href="Properties.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-gray-800 mb-1">
+      <span>🏢</span> Properties
+    </a>
+    <a href="Units.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-gray-800 mb-1">
+      <span>🏠</span> Units
+    </a>
+    <a href="Tenants.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-gray-800 mb-1">
+      <span>👥</span> Tenants
+    </a>
+    <a href="Payments.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-gray-800 mb-1">
+      <span>💳</span> Payments
+    </a>
+    <a href="Maintenance.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-gray-800 mb-1">
+      <span>🔧</span> Maintenance
+    </a>
+    <a href="PreventiveMaintenance.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-gray-800 mb-1">
+      <span>📅</span> Preventive Maint.
+    </a>
+    <a href="Reminders.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-gray-800 mb-1">
+      <span>🔔</span> Reminders
+    </a>
+    <a href="Stakeholders.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-gray-800 mb-1">
+      <span>👤</span> Stakeholders
+    </a>
+    <a href="Distribution.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-gray-800 mb-1">
+      <span>💰</span> Distribution
+    </a>
+    <a href="Reports.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-gray-800 mb-1">
+      <span>📈</span> Reports
+    </a>
+    <a href="AIAssistant.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-gray-800 mb-1">
+      <span>🤖</span> AI Assistant
+    </a>
+    <a href="Settings.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-gray-800 mb-1">
+      <span>⚙️</span> Settings
+    </a>
+    <a href="AuditLogs.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-gray-800 mb-1">
+      <span>📋</span> Audit Logs
+    </a>
+    <a href="Backups.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-gray-800 mb-1">
+      <span>💾</span> Backups
+    </a>
+  </nav>
+  <div class="p-4 border-t border-gray-700">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 bg-indigo-600 rounded-full flex items-center justify-center text-white text-xs font-bold">AA</div>
+      <div>
+        <p class="text-sm font-medium text-white">Ahmad Al-Albaity</p>
+        <p class="text-xs text-gray-400">Administrator</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div class="ml-64 flex flex-col min-h-screen">
+  <!-- Header -->
+  <header class="h-14 bg-white border-b border-gray-200 flex items-center justify-between px-6 sticky top-0 z-20">
+    <div>
+      <h1 class="text-lg font-semibold text-gray-900">Dashboard</h1>
+    </div>
+    <div class="flex items-center gap-3">
+      <button class="p-2 text-gray-500 hover:bg-gray-100 rounded-lg relative">
+        🔔
+        <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+      </button>
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 bg-indigo-600 rounded-full flex items-center justify-center text-white text-xs font-bold">AA</div>
+        <span class="text-sm font-medium text-gray-700">Ahmad Al-Albaity</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Body -->
+  <main class="flex-1 p-6">
+    <!-- Page Title -->
+    <div class="mb-6">
+      <h2 class="text-2xl font-bold text-gray-900">Dashboard</h2>
+      <p class="text-gray-500 mt-1">Welcome back, Ahmad. Here's what's happening today.</p>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="flex flex-wrap gap-3 mb-8">
+      <a href="Properties.html" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition">
+        <span>🏢</span> Add Property
+      </a>
+      <a href="Tenants.html" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition">
+        <span>👥</span> Add Tenant
+      </a>
+      <a href="Payments.html" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition">
+        <span>💳</span> Record Payment
+      </a>
+      <a href="Maintenance.html" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition">
+        <span>🔧</span> New Request
+      </a>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4 mb-8">
+      <div class="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-medium text-gray-500 uppercase tracking-wide">Total Properties</span>
+          <span class="text-xl">🏢</span>
+        </div>
+        <p class="text-3xl font-bold text-gray-900">8</p>
+        <p class="text-xs text-green-600 mt-1">↑ 1 this month</p>
+      </div>
+      <div class="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-medium text-gray-500 uppercase tracking-wide">Total Units</span>
+          <span class="text-xl">🏠</span>
+        </div>
+        <p class="text-3xl font-bold text-gray-900">42</p>
+        <p class="text-xs text-green-600 mt-1">↑ 4 added</p>
+      </div>
+      <div class="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-medium text-gray-500 uppercase tracking-wide">Occupancy Rate</span>
+          <span class="text-xl">📊</span>
+        </div>
+        <p class="text-3xl font-bold text-gray-900">88%</p>
+        <div class="w-full bg-gray-200 rounded-full h-1.5 mt-2">
+          <div class="bg-green-500 h-1.5 rounded-full" style="width:88%"></div>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-medium text-gray-500 uppercase tracking-wide">Rent Collected</span>
+          <span class="text-xl">💰</span>
+        </div>
+        <p class="text-2xl font-bold text-gray-900">SAR 124,500</p>
+        <p class="text-xs text-green-600 mt-1">↑ 5.2% vs last month</p>
+      </div>
+      <div class="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-medium text-gray-500 uppercase tracking-wide">Overdue Payments</span>
+          <span class="text-xl">⚠️</span>
+        </div>
+        <p class="text-3xl font-bold text-red-600">3</p>
+        <p class="text-xs text-red-500 mt-1">Requires attention</p>
+      </div>
+      <div class="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-medium text-gray-500 uppercase tracking-wide">Maintenance Costs</span>
+          <span class="text-xl">🔧</span>
+        </div>
+        <p class="text-2xl font-bold text-gray-900">SAR 8,200</p>
+        <p class="text-xs text-yellow-600 mt-1">↑ 12% this month</p>
+      </div>
+    </div>
+
+    <!-- Two Column Section -->
+    <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 mb-8">
+
+      <!-- Recent Payments -->
+      <div class="bg-white rounded-xl border border-gray-200 shadow-sm">
+        <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+          <h3 class="font-semibold text-gray-900">Recent Payments</h3>
+          <a href="Payments.html" class="text-indigo-600 text-sm hover:underline">View all</a>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-gray-50">
+                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">Tenant</th>
+                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">Unit</th>
+                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">Amount</th>
+                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">Status</th>
+                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">Date</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+              <tr class="hover:bg-gray-50">
+                <td class="px-6 py-3 font-medium text-gray-900">Khalid Al-Rashidi</td>
+                <td class="px-6 py-3 text-gray-600">A-101</td>
+                <td class="px-6 py-3 font-medium">SAR 3,500</td>
+                <td class="px-6 py-3"><span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full font-medium">Paid</span></td>
+                <td class="px-6 py-3 text-gray-500">Apr 20, 2026</td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="px-6 py-3 font-medium text-gray-900">Fatima Al-Otaibi</td>
+                <td class="px-6 py-3 text-gray-600">B-203</td>
+                <td class="px-6 py-3 font-medium">SAR 4,200</td>
+                <td class="px-6 py-3"><span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full font-medium">Paid</span></td>
+                <td class="px-6 py-3 text-gray-500">Apr 19, 2026</td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="px-6 py-3 font-medium text-gray-900">Omar Al-Zahrani</td>
+                <td class="px-6 py-3 text-gray-600">C-305</td>
+                <td class="px-6 py-3 font-medium">SAR 2,800</td>
+                <td class="px-6 py-3"><span class="bg-yellow-100 text-yellow-700 text-xs px-2 py-1 rounded-full font-medium">Pending</span></td>
+                <td class="px-6 py-3 text-gray-500">Apr 18, 2026</td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="px-6 py-3 font-medium text-gray-900">Nora Al-Qahtani</td>
+                <td class="px-6 py-3 text-gray-600">A-104</td>
+                <td class="px-6 py-3 font-medium">SAR 5,000</td>
+                <td class="px-6 py-3"><span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full font-medium">Paid</span></td>
+                <td class="px-6 py-3 text-gray-500">Apr 17, 2026</td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="px-6 py-3 font-medium text-gray-900">Saad Al-Mutairi</td>
+                <td class="px-6 py-3 text-gray-600">D-410</td>
+                <td class="px-6 py-3 font-medium">SAR 3,200</td>
+                <td class="px-6 py-3"><span class="bg-red-100 text-red-700 text-xs px-2 py-1 rounded-full font-medium">Overdue</span></td>
+                <td class="px-6 py-3 text-gray-500">Apr 10, 2026</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Recent Maintenance -->
+      <div class="bg-white rounded-xl border border-gray-200 shadow-sm">
+        <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+          <h3 class="font-semibold text-gray-900">Recent Maintenance</h3>
+          <a href="Maintenance.html" class="text-indigo-600 text-sm hover:underline">View all</a>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-gray-50">
+                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">Title</th>
+                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">Unit</th>
+                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">Priority</th>
+                <th class="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+              <tr class="hover:bg-gray-50">
+                <td class="px-6 py-3 font-medium text-gray-900">AC Unit Not Cooling</td>
+                <td class="px-6 py-3 text-gray-600">A-101</td>
+                <td class="px-6 py-3"><span class="bg-red-100 text-red-700 text-xs px-2 py-1 rounded-full font-medium">High</span></td>
+                <td class="px-6 py-3"><span class="bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded-full font-medium">In Progress</span></td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="px-6 py-3 font-medium text-gray-900">Leaking Faucet</td>
+                <td class="px-6 py-3 text-gray-600">B-205</td>
+                <td class="px-6 py-3"><span class="bg-yellow-100 text-yellow-700 text-xs px-2 py-1 rounded-full font-medium">Medium</span></td>
+                <td class="px-6 py-3"><span class="bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded-full font-medium">Open</span></td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="px-6 py-3 font-medium text-gray-900">Broken Door Lock</td>
+                <td class="px-6 py-3 text-gray-600">C-302</td>
+                <td class="px-6 py-3"><span class="bg-red-100 text-red-700 text-xs px-2 py-1 rounded-full font-medium">High</span></td>
+                <td class="px-6 py-3"><span class="bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded-full font-medium">In Progress</span></td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="px-6 py-3 font-medium text-gray-900">Paint Peeling – Living Room</td>
+                <td class="px-6 py-3 text-gray-600">A-103</td>
+                <td class="px-6 py-3"><span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full font-medium">Low</span></td>
+                <td class="px-6 py-3"><span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full font-medium">Completed</span></td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="px-6 py-3 font-medium text-gray-900">Water Heater Replacement</td>
+                <td class="px-6 py-3 text-gray-600">D-411</td>
+                <td class="px-6 py-3"><span class="bg-yellow-100 text-yellow-700 text-xs px-2 py-1 rounded-full font-medium">Medium</span></td>
+                <td class="px-6 py-3"><span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full font-medium">Completed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Insights -->
+    <div class="bg-white rounded-xl border border-indigo-200 shadow-sm p-6">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 text-lg">🤖</div>
+        <h3 class="font-semibold text-gray-900">AI Insights</h3>
+        <span class="bg-indigo-100 text-indigo-700 text-xs px-2 py-1 rounded-full font-medium">Powered by AI</span>
+      </div>
+      <ul class="space-y-3">
+        <li class="flex items-start gap-3 p-3 bg-indigo-50 rounded-lg">
+          <span class="text-indigo-600 mt-0.5">💡</span>
+          <div>
+            <p class="text-sm font-medium text-gray-800">Occupancy Opportunity</p>
+            <p class="text-sm text-gray-600 mt-0.5">You have 5 vacant units across 3 properties. Based on current market rates in Riyadh, listing Unit C-301 and A-102 at SAR 3,200/month could generate an additional SAR 6,400 in monthly revenue.</p>
+          </div>
+        </li>
+        <li class="flex items-start gap-3 p-3 bg-yellow-50 rounded-lg">
+          <span class="text-yellow-600 mt-0.5">⚠️</span>
+          <div>
+            <p class="text-sm font-medium text-gray-800">Maintenance Cost Alert</p>
+            <p class="text-sm text-gray-600 mt-0.5">Maintenance costs for Al-Nakheel Villa have increased by 38% over the last 3 months. Scheduling a preventive inspection could reduce future reactive costs by an estimated SAR 4,500.</p>
+          </div>
+        </li>
+      </ul>
+      <div class="mt-4">
+        <a href="AIAssistant.html" class="text-indigo-600 text-sm font-medium hover:underline">Open AI Assistant →</a>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>
