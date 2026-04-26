@@ -1,55 +1,342 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Tenants - Property Management</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tenants – Albaity Property Management</title>
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-    <!-- Header -->
-    <header>
-        <div class="logo">Property Management</div>
-        <nav>
-            <ul>
-                <li><a href="index.html">Dashboard</a></li>
-                <li><a href="properties.html">Properties</a></li>
-                <li><a href="tenants.html" class="active">Tenants</a></li>
-                <li><a href="maintenance.html">Maintenance</a></li>
-                <li><a href="financials.html">Financials</a></li>
-                <li><a href="reports.html">Reports</a></li>
-                <li><a href="settings.html">Settings</a></li>
-            </ul>
-        </nav>
-    </header>
+<body class="bg-gray-50 font-sans">
 
-    <!-- Main Content -->
-    <main>
-        <h1>Tenants</h1>
-        <div class="tenant-header">
-            <input type="text" placeholder="Search tenants..." />
-            <button>Add Tenant</button>
+<!-- ===== SIDEBAR ===== -->
+<div class="w-64 bg-gray-900 text-white flex flex-col min-h-screen fixed left-0 top-0 z-30">
+  <div class="p-4 border-b border-gray-700">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">A</div>
+      <span class="font-semibold text-sm">Albaity Properties</span>
+    </div>
+  </div>
+  <nav class="flex-1 py-4 px-2 overflow-y-auto space-y-0.5">
+    <a href="Dashboard.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 text-sm"><span>📊</span> Dashboard</a>
+    <a href="Properties.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 text-sm"><span>🏢</span> Properties</a>
+    <a href="Units.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 text-sm"><span>🏠</span> Units</a>
+    <a href="Tenants.html" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium"><span>👥</span> Tenants</a>
+    <a href="Payments.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 text-sm"><span>💳</span> Payments</a>
+    <a href="Maintenance.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 text-sm"><span>🔧</span> Maintenance</a>
+    <a href="PreventiveMaintenance.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 text-sm"><span>📅</span> Preventive Maint.</a>
+    <a href="Reminders.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 text-sm"><span>🔔</span> Reminders</a>
+    <a href="Stakeholders.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 text-sm"><span>👤</span> Stakeholders</a>
+    <a href="Distribution.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 text-sm"><span>💰</span> Distribution</a>
+    <a href="Reports.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 text-sm"><span>📈</span> Reports</a>
+    <a href="AIAssistant.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 text-sm"><span>🤖</span> AI Assistant</a>
+    <a href="Settings.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 text-sm"><span>⚙️</span> Settings</a>
+    <a href="AuditLogs.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 text-sm"><span>📋</span> Audit Logs</a>
+    <a href="Backups.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 text-sm"><span>💾</span> Backups</a>
+  </nav>
+  <div class="p-4 border-t border-gray-700">
+    <a href="Login.html" class="flex items-center gap-2 text-gray-400 hover:text-white text-sm"><span>🚪</span> Sign Out</a>
+  </div>
+</div>
+
+<!-- ===== MAIN ===== -->
+<div class="ml-64 flex flex-col min-h-screen">
+  <header class="h-14 bg-white border-b border-gray-200 flex items-center justify-between px-6 sticky top-0 z-20">
+    <h1 class="text-lg font-semibold text-gray-900">Tenants</h1>
+    <div class="flex items-center gap-3">
+      <button class="relative p-2 text-gray-500 hover:bg-gray-100 rounded-lg">🔔<span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span></button>
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 bg-indigo-600 rounded-full flex items-center justify-center text-white text-xs font-bold">AA</div>
+        <span class="text-sm font-medium text-gray-700">Ahmad Al-Albaity</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 p-6 space-y-6">
+
+    <!-- Page Header -->
+    <div class="flex items-center justify-between">
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900">Tenants</h2>
+        <p class="text-gray-500 text-sm mt-0.5">Manage tenant profiles and lease agreements</p>
+      </div>
+      <button class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+        <span>+</span> Add Tenant
+      </button>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-white rounded-xl border border-gray-200 p-4 flex items-center gap-4">
+        <div class="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center text-2xl">👥</div>
+        <div>
+          <div class="text-2xl font-bold text-gray-900">35</div>
+          <div class="text-sm text-gray-500">Active Tenants</div>
         </div>
-        <section class="tenant-list">
-            <!-- Tenant Item -->
-            <div class="tenant-item">
-                <div class="tenant-details">
-                    <h2>John Doe</h2>
-                    <p>Unit 101, Sunset Apartments</p>
-                    <p>Lease Ends: 12/31/2023</p>
-                    <div class="tenant-actions">
-                        <button>View Profile</button>
-                        <button>Edit</button>
-                        <button>Send Message</button>
-                    </div>
-                </div>
-            </div>
-            <!-- Add more tenant items as needed -->
-        </section>
-    </main>
+      </div>
+      <div class="bg-white rounded-xl border border-gray-200 p-4 flex items-center gap-4">
+        <div class="w-12 h-12 bg-yellow-50 rounded-xl flex items-center justify-center text-2xl">⏰</div>
+        <div>
+          <div class="text-2xl font-bold text-yellow-600">2</div>
+          <div class="text-sm text-gray-500">Expiring Soon (30 days)</div>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl border border-gray-200 p-4 flex items-center gap-4">
+        <div class="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center text-2xl">🔴</div>
+        <div>
+          <div class="text-2xl font-bold text-red-600">1</div>
+          <div class="text-sm text-gray-500">Overdue Payment</div>
+        </div>
+      </div>
+    </div>
 
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2023 Property Management Software</p>
-    </footer>
+    <!-- Search & Filter -->
+    <div class="bg-white rounded-xl border border-gray-200 p-4 flex flex-wrap gap-3 items-center">
+      <div class="flex-1 min-w-48 relative">
+        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">🔍</span>
+        <input type="text" placeholder="Search tenants by name, phone, unit..." class="w-full pl-9 pr-4 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      </div>
+      <select class="px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-gray-700">
+        <option>All Properties</option>
+        <option>Al-Nakheel Villa Complex</option>
+        <option>Jeddah Corniche Apartments</option>
+        <option>Dammam Business Towers</option>
+        <option>Khobar Residential Villas</option>
+      </select>
+      <select class="px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-gray-700">
+        <option>All Statuses</option>
+        <option>Active</option>
+        <option>Expiring Soon</option>
+        <option>Overdue</option>
+        <option>Vacated</option>
+      </select>
+      <button class="px-4 py-2 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 text-gray-700">Reset</button>
+    </div>
+
+    <!-- Tenants Table -->
+    <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="bg-gray-50 border-b border-gray-200 text-gray-500 text-xs uppercase tracking-wide">
+              <th class="text-left px-5 py-3 font-medium">Tenant Name</th>
+              <th class="text-left px-4 py-3 font-medium">Phone</th>
+              <th class="text-left px-4 py-3 font-medium">Property / Unit</th>
+              <th class="text-left px-4 py-3 font-medium">Contract Start</th>
+              <th class="text-left px-4 py-3 font-medium">Contract End</th>
+              <th class="text-right px-4 py-3 font-medium">Monthly Rent</th>
+              <th class="text-center px-4 py-3 font-medium">Status</th>
+              <th class="text-center px-5 py-3 font-medium">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100">
+            <tr class="hover:bg-gray-50">
+              <td class="px-5 py-3.5">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-700 font-semibold text-xs">KR</div>
+                  <div>
+                    <div class="font-medium text-gray-900">Khalid Al-Rashidi</div>
+                    <div class="text-xs text-gray-400">ID: 1098765432</div>
+                  </div>
+                </div>
+              </td>
+              <td class="px-4 py-3.5 text-gray-600">+966 50 123 4567</td>
+              <td class="px-4 py-3.5 text-gray-600">Al-Nakheel Villa / A1</td>
+              <td class="px-4 py-3.5 text-gray-600">01 Jan 2025</td>
+              <td class="px-4 py-3.5 text-gray-600">31 Dec 2026</td>
+              <td class="px-4 py-3.5 text-right font-medium text-gray-900">SAR 8,500</td>
+              <td class="px-4 py-3.5 text-center"><span class="bg-green-100 text-green-700 text-xs font-medium px-2 py-0.5 rounded-full">Active</span></td>
+              <td class="px-5 py-3.5 text-center">
+                <div class="flex items-center justify-center gap-1">
+                  <button class="p-1.5 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg" title="View">👁</button>
+                  <button class="p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg" title="Edit">✏️</button>
+                  <button class="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg" title="Delete">🗑</button>
+                </div>
+              </td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="px-5 py-3.5">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center text-purple-700 font-semibold text-xs">NQ</div>
+                  <div>
+                    <div class="font-medium text-gray-900">Noura Al-Qahtani</div>
+                    <div class="text-xs text-gray-400">ID: 1087654321</div>
+                  </div>
+                </div>
+              </td>
+              <td class="px-4 py-3.5 text-gray-600">+966 55 234 5678</td>
+              <td class="px-4 py-3.5 text-gray-600">Jeddah Corniche / B3</td>
+              <td class="px-4 py-3.5 text-gray-600">01 Mar 2025</td>
+              <td class="px-4 py-3.5 text-gray-600">28 Feb 2027</td>
+              <td class="px-4 py-3.5 text-right font-medium text-gray-900">SAR 5,200</td>
+              <td class="px-4 py-3.5 text-center"><span class="bg-green-100 text-green-700 text-xs font-medium px-2 py-0.5 rounded-full">Active</span></td>
+              <td class="px-5 py-3.5 text-center">
+                <div class="flex items-center justify-center gap-1">
+                  <button class="p-1.5 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg">👁</button>
+                  <button class="p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg">✏️</button>
+                  <button class="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg">🗑</button>
+                </div>
+              </td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="px-5 py-3.5">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center text-green-700 font-semibold text-xs">FG</div>
+                  <div>
+                    <div class="font-medium text-gray-900">Faisal Al-Ghamdi</div>
+                    <div class="text-xs text-gray-400">ID: 1076543210</div>
+                  </div>
+                </div>
+              </td>
+              <td class="px-4 py-3.5 text-gray-600">+966 56 345 6789</td>
+              <td class="px-4 py-3.5 text-gray-600">Al-Nakheel Villa / C2</td>
+              <td class="px-4 py-3.5 text-gray-600">15 Jun 2024</td>
+              <td class="px-4 py-3.5 text-gray-600">14 Jun 2026</td>
+              <td class="px-4 py-3.5 text-right font-medium text-gray-900">SAR 6,000</td>
+              <td class="px-4 py-3.5 text-center"><span class="bg-yellow-100 text-yellow-700 text-xs font-medium px-2 py-0.5 rounded-full">Expiring Soon</span></td>
+              <td class="px-5 py-3.5 text-center">
+                <div class="flex items-center justify-center gap-1">
+                  <button class="p-1.5 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg">👁</button>
+                  <button class="p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg">✏️</button>
+                  <button class="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg">🗑</button>
+                </div>
+              </td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="px-5 py-3.5">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center text-red-700 font-semibold text-xs">SZ</div>
+                  <div>
+                    <div class="font-medium text-gray-900">Sara Al-Zahrani</div>
+                    <div class="text-xs text-gray-400">ID: 1065432109</div>
+                  </div>
+                </div>
+              </td>
+              <td class="px-4 py-3.5 text-gray-600">+966 54 456 7890</td>
+              <td class="px-4 py-3.5 text-gray-600">Dammam Towers / D1</td>
+              <td class="px-4 py-3.5 text-gray-600">01 Feb 2025</td>
+              <td class="px-4 py-3.5 text-gray-600">31 Jan 2027</td>
+              <td class="px-4 py-3.5 text-right font-medium text-gray-900">SAR 7,000</td>
+              <td class="px-4 py-3.5 text-center"><span class="bg-red-100 text-red-700 text-xs font-medium px-2 py-0.5 rounded-full">Overdue</span></td>
+              <td class="px-5 py-3.5 text-center">
+                <div class="flex items-center justify-center gap-1">
+                  <button class="p-1.5 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg">👁</button>
+                  <button class="p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg">✏️</button>
+                  <button class="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg">🗑</button>
+                </div>
+              </td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="px-5 py-3.5">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-blue-700 font-semibold text-xs">MO</div>
+                  <div>
+                    <div class="font-medium text-gray-900">Mohammed Al-Otaibi</div>
+                    <div class="text-xs text-gray-400">ID: 1054321098</div>
+                  </div>
+                </div>
+              </td>
+              <td class="px-4 py-3.5 text-gray-600">+966 53 567 8901</td>
+              <td class="px-4 py-3.5 text-gray-600">Al-Nakheel Villa / A3</td>
+              <td class="px-4 py-3.5 text-gray-600">01 Sep 2024</td>
+              <td class="px-4 py-3.5 text-gray-600">31 Aug 2026</td>
+              <td class="px-4 py-3.5 text-right font-medium text-gray-900">SAR 8,500</td>
+              <td class="px-4 py-3.5 text-center"><span class="bg-green-100 text-green-700 text-xs font-medium px-2 py-0.5 rounded-full">Active</span></td>
+              <td class="px-5 py-3.5 text-center">
+                <div class="flex items-center justify-center gap-1">
+                  <button class="p-1.5 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg">👁</button>
+                  <button class="p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg">✏️</button>
+                  <button class="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg">🗑</button>
+                </div>
+              </td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="px-5 py-3.5">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 bg-teal-100 rounded-full flex items-center justify-center text-teal-700 font-semibold text-xs">AA</div>
+                  <div>
+                    <div class="font-medium text-gray-900">Abdullah Al-Anazi</div>
+                    <div class="text-xs text-gray-400">ID: 1043210987</div>
+                  </div>
+                </div>
+              </td>
+              <td class="px-4 py-3.5 text-gray-600">+966 50 678 9012</td>
+              <td class="px-4 py-3.5 text-gray-600">Khobar Villas / V2</td>
+              <td class="px-4 py-3.5 text-gray-600">01 May 2025</td>
+              <td class="px-4 py-3.5 text-gray-600">30 Apr 2027</td>
+              <td class="px-4 py-3.5 text-right font-medium text-gray-900">SAR 9,000</td>
+              <td class="px-4 py-3.5 text-center"><span class="bg-green-100 text-green-700 text-xs font-medium px-2 py-0.5 rounded-full">Active</span></td>
+              <td class="px-5 py-3.5 text-center">
+                <div class="flex items-center justify-center gap-1">
+                  <button class="p-1.5 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg">👁</button>
+                  <button class="p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg">✏️</button>
+                  <button class="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg">🗑</button>
+                </div>
+              </td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="px-5 py-3.5">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center text-orange-700 font-semibold text-xs">RM</div>
+                  <div>
+                    <div class="font-medium text-gray-900">Reem Al-Mutairi</div>
+                    <div class="text-xs text-gray-400">ID: 1032109876</div>
+                  </div>
+                </div>
+              </td>
+              <td class="px-4 py-3.5 text-gray-600">+966 55 789 0123</td>
+              <td class="px-4 py-3.5 text-gray-600">Jeddah Corniche / B5</td>
+              <td class="px-4 py-3.5 text-gray-600">15 Jul 2025</td>
+              <td class="px-4 py-3.5 text-gray-600">14 Jul 2027</td>
+              <td class="px-4 py-3.5 text-right font-medium text-gray-900">SAR 4,800</td>
+              <td class="px-4 py-3.5 text-center"><span class="bg-green-100 text-green-700 text-xs font-medium px-2 py-0.5 rounded-full">Active</span></td>
+              <td class="px-5 py-3.5 text-center">
+                <div class="flex items-center justify-center gap-1">
+                  <button class="p-1.5 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg">👁</button>
+                  <button class="p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg">✏️</button>
+                  <button class="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg">🗑</button>
+                </div>
+              </td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="px-5 py-3.5">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 bg-cyan-100 rounded-full flex items-center justify-center text-cyan-700 font-semibold text-xs">HS</div>
+                  <div>
+                    <div class="font-medium text-gray-900">Hassan Al-Shammari</div>
+                    <div class="text-xs text-gray-400">ID: 1021098765</div>
+                  </div>
+                </div>
+              </td>
+              <td class="px-4 py-3.5 text-gray-600">+966 56 890 1234</td>
+              <td class="px-4 py-3.5 text-gray-600">Riyadh Garden / G3</td>
+              <td class="px-4 py-3.5 text-gray-600">01 Nov 2024</td>
+              <td class="px-4 py-3.5 text-gray-600">31 Oct 2025</td>
+              <td class="px-4 py-3.5 text-right font-medium text-gray-900">SAR 3,600</td>
+              <td class="px-4 py-3.5 text-center"><span class="bg-yellow-100 text-yellow-700 text-xs font-medium px-2 py-0.5 rounded-full">Expiring Soon</span></td>
+              <td class="px-5 py-3.5 text-center">
+                <div class="flex items-center justify-center gap-1">
+                  <button class="p-1.5 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg">👁</button>
+                  <button class="p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg">✏️</button>
+                  <button class="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg">🗑</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="px-5 py-3 border-t border-gray-100 flex items-center justify-between text-sm text-gray-500">
+        <span>Showing 8 of 35 tenants</span>
+        <div class="flex items-center gap-1">
+          <button class="px-3 py-1 rounded border border-gray-200 hover:bg-gray-50 disabled:opacity-40" disabled>Previous</button>
+          <button class="px-3 py-1 rounded border border-gray-200 bg-indigo-600 text-white">1</button>
+          <button class="px-3 py-1 rounded border border-gray-200 hover:bg-gray-50">2</button>
+          <button class="px-3 py-1 rounded border border-gray-200 hover:bg-gray-50">3</button>
+          <button class="px-3 py-1 rounded border border-gray-200 hover:bg-gray-50">Next</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
 </body>
 </html>
