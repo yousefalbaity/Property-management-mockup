@@ -1,42 +1,252 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Reports - Property Management</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports – Albaity Property Management</title>
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-    <!-- Header -->
-    <!-- Same as before with "Reports" as the active link -->
+<body class="bg-gray-50 font-sans">
 
-    <!-- Main Content -->
-    <main>
-        <h1>Reports</h1>
-        <section class="report-generation">
-            <h2>Generate New Report</h2>
-            <form>
-                <label for="report-type">Report Type:</label>
-                <select id="report-type">
-                    <option value="financial">Financial Report</option>
-                    <option value="occupancy">Occupancy Report</option>
-                    <option value="maintenance">Maintenance Report</option>
-                </select>
-                <label for="date-range">Date Range:</label>
-                <input type="date" id="start-date"> to <input type="date" id="end-date">
-                <button type="submit">Generate Report</button>
-            </form>
-        </section>
-        <section class="recent-reports">
-            <h2>Recent Reports</h2>
-            <!-- List of reports -->
-            <ul>
-                <li>Financial Report - 01/01/2023 to 01/31/2023 <button>Download</button></li>
-                <!-- Add more reports as needed -->
-            </ul>
-        </section>
-    </main>
+<!-- ===== SIDEBAR ===== -->
+<div class="w-64 bg-gray-900 text-white flex flex-col min-h-screen fixed left-0 top-0 z-30">
+  <div class="p-4 border-b border-gray-700">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">A</div>
+      <span class="font-semibold text-sm">Albaity Properties</span>
+    </div>
+  </div>
+  <nav class="flex-1 py-4 px-2 overflow-y-auto space-y-0.5">
+    <a href="Dashboard.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 text-sm"><span>📊</span> Dashboard</a>
+    <a href="Properties.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 text-sm"><span>🏢</span> Properties</a>
+    <a href="Units.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 text-sm"><span>🏠</span> Units</a>
+    <a href="Tenants.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 text-sm"><span>👥</span> Tenants</a>
+    <a href="Payments.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 text-sm"><span>💳</span> Payments</a>
+    <a href="Maintenance.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 text-sm"><span>🔧</span> Maintenance</a>
+    <a href="PreventiveMaintenance.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 text-sm"><span>📅</span> Preventive Maint.</a>
+    <a href="Reminders.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 text-sm"><span>🔔</span> Reminders</a>
+    <a href="Stakeholders.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 text-sm"><span>👤</span> Stakeholders</a>
+    <a href="Distribution.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 text-sm"><span>💰</span> Distribution</a>
+    <a href="Reports.html" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium"><span>📈</span> Reports</a>
+    <a href="AIAssistant.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 text-sm"><span>🤖</span> AI Assistant</a>
+    <a href="Settings.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 text-sm"><span>⚙️</span> Settings</a>
+    <a href="AuditLogs.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 text-sm"><span>📋</span> Audit Logs</a>
+    <a href="Backups.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 text-sm"><span>💾</span> Backups</a>
+  </nav>
+  <div class="p-4 border-t border-gray-700">
+    <a href="Login.html" class="flex items-center gap-2 text-gray-400 hover:text-white text-sm"><span>🚪</span> Sign Out</a>
+  </div>
+</div>
 
-    <!-- Footer -->
-    <!-- Same as before -->
+<!-- ===== MAIN ===== -->
+<div class="ml-64 flex flex-col min-h-screen">
+  <header class="h-14 bg-white border-b border-gray-200 flex items-center justify-between px-6 sticky top-0 z-20">
+    <h1 class="text-lg font-semibold text-gray-900">Reports</h1>
+    <div class="flex items-center gap-3">
+      <button class="relative p-2 text-gray-500 hover:bg-gray-100 rounded-lg">🔔<span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span></button>
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 bg-indigo-600 rounded-full flex items-center justify-center text-white text-xs font-bold">AA</div>
+        <span class="text-sm font-medium text-gray-700">Ahmad Al-Albaity</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 p-6 space-y-6">
+
+    <!-- Page Header -->
+    <div class="flex items-center justify-between">
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900">Reports</h2>
+        <p class="text-gray-500 text-sm mt-0.5">Generate and export comprehensive property reports</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button class="inline-flex items-center gap-2 border border-gray-300 hover:bg-gray-50 text-gray-700 text-sm font-medium px-3 py-2 rounded-lg transition-colors">
+          <span>⚙️</span> Schedule Report
+        </button>
+      </div>
+    </div>
+
+    <!-- Report Cards Grid -->
+    <div>
+      <h3 class="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-3">Available Reports</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+
+        <!-- Financial Summary -->
+        <div class="bg-white rounded-xl border border-gray-200 p-5 hover:border-indigo-300 hover:shadow-sm transition-all cursor-pointer group">
+          <div class="flex items-start justify-between mb-3">
+            <div class="w-11 h-11 bg-indigo-50 rounded-xl flex items-center justify-center text-2xl group-hover:bg-indigo-100 transition-colors">💰</div>
+            <span class="text-xs bg-green-100 text-green-700 font-medium px-2 py-0.5 rounded-full">Monthly</span>
+          </div>
+          <h4 class="font-semibold text-gray-900 mb-1">Financial Summary</h4>
+          <p class="text-sm text-gray-500 mb-4">Overview of income, expenses, net profit, and rent collection rates across all properties.</p>
+          <button class="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium py-2 rounded-lg transition-colors">Generate Report</button>
+        </div>
+
+        <!-- Occupancy Report -->
+        <div class="bg-white rounded-xl border border-gray-200 p-5 hover:border-indigo-300 hover:shadow-sm transition-all cursor-pointer group">
+          <div class="flex items-start justify-between mb-3">
+            <div class="w-11 h-11 bg-blue-50 rounded-xl flex items-center justify-center text-2xl group-hover:bg-blue-100 transition-colors">🏠</div>
+            <span class="text-xs bg-blue-100 text-blue-700 font-medium px-2 py-0.5 rounded-full">Quarterly</span>
+          </div>
+          <h4 class="font-semibold text-gray-900 mb-1">Occupancy Report</h4>
+          <p class="text-sm text-gray-500 mb-4">Vacancy rates, occupancy trends, and unit availability analysis per property and city.</p>
+          <button class="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium py-2 rounded-lg transition-colors">Generate Report</button>
+        </div>
+
+        <!-- Maintenance Report -->
+        <div class="bg-white rounded-xl border border-gray-200 p-5 hover:border-indigo-300 hover:shadow-sm transition-all cursor-pointer group">
+          <div class="flex items-start justify-between mb-3">
+            <div class="w-11 h-11 bg-orange-50 rounded-xl flex items-center justify-center text-2xl group-hover:bg-orange-100 transition-colors">🔧</div>
+            <span class="text-xs bg-orange-100 text-orange-700 font-medium px-2 py-0.5 rounded-full">Monthly</span>
+          </div>
+          <h4 class="font-semibold text-gray-900 mb-1">Maintenance Report</h4>
+          <p class="text-sm text-gray-500 mb-4">Breakdown of maintenance requests, costs, completion times, and contractor performance.</p>
+          <button class="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium py-2 rounded-lg transition-colors">Generate Report</button>
+        </div>
+
+        <!-- Tenant Report -->
+        <div class="bg-white rounded-xl border border-gray-200 p-5 hover:border-indigo-300 hover:shadow-sm transition-all cursor-pointer group">
+          <div class="flex items-start justify-between mb-3">
+            <div class="w-11 h-11 bg-purple-50 rounded-xl flex items-center justify-center text-2xl group-hover:bg-purple-100 transition-colors">👥</div>
+            <span class="text-xs bg-purple-100 text-purple-700 font-medium px-2 py-0.5 rounded-full">On Demand</span>
+          </div>
+          <h4 class="font-semibold text-gray-900 mb-1">Tenant Report</h4>
+          <p class="text-sm text-gray-500 mb-4">Tenant demographics, lease expiry schedule, payment history, and renewal rates.</p>
+          <button class="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium py-2 rounded-lg transition-colors">Generate Report</button>
+        </div>
+
+        <!-- Payment Collection -->
+        <div class="bg-white rounded-xl border border-gray-200 p-5 hover:border-indigo-300 hover:shadow-sm transition-all cursor-pointer group">
+          <div class="flex items-start justify-between mb-3">
+            <div class="w-11 h-11 bg-green-50 rounded-xl flex items-center justify-center text-2xl group-hover:bg-green-100 transition-colors">💳</div>
+            <span class="text-xs bg-green-100 text-green-700 font-medium px-2 py-0.5 rounded-full">Monthly</span>
+          </div>
+          <h4 class="font-semibold text-gray-900 mb-1">Payment Collection</h4>
+          <p class="text-sm text-gray-500 mb-4">Detailed payment records, overdue amounts, collection efficiency, and trend analysis.</p>
+          <button class="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium py-2 rounded-lg transition-colors">Generate Report</button>
+        </div>
+
+        <!-- Annual Summary -->
+        <div class="bg-white rounded-xl border border-gray-200 p-5 hover:border-indigo-300 hover:shadow-sm transition-all cursor-pointer group">
+          <div class="flex items-start justify-between mb-3">
+            <div class="w-11 h-11 bg-yellow-50 rounded-xl flex items-center justify-center text-2xl group-hover:bg-yellow-100 transition-colors">📅</div>
+            <span class="text-xs bg-yellow-100 text-yellow-700 font-medium px-2 py-0.5 rounded-full">Annual</span>
+          </div>
+          <h4 class="font-semibold text-gray-900 mb-1">Annual Summary</h4>
+          <p class="text-sm text-gray-500 mb-4">Year-end consolidated report: revenue, expenses, ROI per property, and portfolio growth metrics.</p>
+          <button class="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium py-2 rounded-lg transition-colors">Generate Report</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Export Options -->
+    <div class="bg-white rounded-xl border border-gray-200 p-5">
+      <h3 class="font-semibold text-gray-900 mb-1">Export Options</h3>
+      <p class="text-sm text-gray-500 mb-4">Download reports in your preferred format</p>
+      <div class="flex flex-wrap gap-3">
+        <button class="inline-flex items-center gap-2 bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+          <span>📄</span> Export as PDF
+        </button>
+        <button class="inline-flex items-center gap-2 bg-green-50 hover:bg-green-100 text-green-700 border border-green-200 text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+          <span>📊</span> Export as Excel
+        </button>
+        <button class="inline-flex items-center gap-2 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+          <span>📋</span> Export as CSV
+        </button>
+      </div>
+    </div>
+
+    <!-- Recent Reports Table -->
+    <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-gray-100">
+        <h3 class="font-semibold text-gray-900">Recent Reports</h3>
+        <button class="text-sm text-indigo-600 hover:text-indigo-700 font-medium">View all →</button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="bg-gray-50 border-b border-gray-100 text-gray-500 text-xs uppercase tracking-wide">
+              <th class="text-left px-5 py-3 font-medium">Report Name</th>
+              <th class="text-left px-4 py-3 font-medium">Type</th>
+              <th class="text-left px-4 py-3 font-medium">Generated By</th>
+              <th class="text-left px-4 py-3 font-medium">Date</th>
+              <th class="text-center px-4 py-3 font-medium">Format</th>
+              <th class="text-center px-5 py-3 font-medium">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-50">
+            <tr class="hover:bg-gray-50">
+              <td class="px-5 py-3.5 font-medium text-gray-900">Financial Summary – March 2026</td>
+              <td class="px-4 py-3.5"><span class="bg-indigo-100 text-indigo-700 text-xs font-medium px-2 py-0.5 rounded-full">Financial</span></td>
+              <td class="px-4 py-3.5 text-gray-600">Ahmad Al-Albaity</td>
+              <td class="px-4 py-3.5 text-gray-600">02 Apr 2026</td>
+              <td class="px-4 py-3.5 text-center"><span class="bg-red-100 text-red-700 text-xs font-medium px-2 py-0.5 rounded-full">PDF</span></td>
+              <td class="px-5 py-3.5 text-center">
+                <div class="flex items-center justify-center gap-2">
+                  <button class="text-indigo-600 hover:text-indigo-700 text-xs font-medium hover:underline">View</button>
+                  <button class="text-gray-500 hover:text-gray-700 text-xs font-medium hover:underline">Download</button>
+                </div>
+              </td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="px-5 py-3.5 font-medium text-gray-900">Occupancy Report – Q1 2026</td>
+              <td class="px-4 py-3.5"><span class="bg-blue-100 text-blue-700 text-xs font-medium px-2 py-0.5 rounded-full">Occupancy</span></td>
+              <td class="px-4 py-3.5 text-gray-600">Ahmad Al-Albaity</td>
+              <td class="px-4 py-3.5 text-gray-600">01 Apr 2026</td>
+              <td class="px-4 py-3.5 text-center"><span class="bg-green-100 text-green-700 text-xs font-medium px-2 py-0.5 rounded-full">Excel</span></td>
+              <td class="px-5 py-3.5 text-center">
+                <div class="flex items-center justify-center gap-2">
+                  <button class="text-indigo-600 hover:text-indigo-700 text-xs font-medium hover:underline">View</button>
+                  <button class="text-gray-500 hover:text-gray-700 text-xs font-medium hover:underline">Download</button>
+                </div>
+              </td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="px-5 py-3.5 font-medium text-gray-900">Maintenance Cost – March 2026</td>
+              <td class="px-4 py-3.5"><span class="bg-orange-100 text-orange-700 text-xs font-medium px-2 py-0.5 rounded-full">Maintenance</span></td>
+              <td class="px-4 py-3.5 text-gray-600">Sara Al-Admin</td>
+              <td class="px-4 py-3.5 text-gray-600">31 Mar 2026</td>
+              <td class="px-4 py-3.5 text-center"><span class="bg-red-100 text-red-700 text-xs font-medium px-2 py-0.5 rounded-full">PDF</span></td>
+              <td class="px-5 py-3.5 text-center">
+                <div class="flex items-center justify-center gap-2">
+                  <button class="text-indigo-600 hover:text-indigo-700 text-xs font-medium hover:underline">View</button>
+                  <button class="text-gray-500 hover:text-gray-700 text-xs font-medium hover:underline">Download</button>
+                </div>
+              </td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="px-5 py-3.5 font-medium text-gray-900">Annual Summary – 2025</td>
+              <td class="px-4 py-3.5"><span class="bg-yellow-100 text-yellow-700 text-xs font-medium px-2 py-0.5 rounded-full">Annual</span></td>
+              <td class="px-4 py-3.5 text-gray-600">Ahmad Al-Albaity</td>
+              <td class="px-4 py-3.5 text-gray-600">15 Jan 2026</td>
+              <td class="px-4 py-3.5 text-center"><span class="bg-blue-100 text-blue-700 text-xs font-medium px-2 py-0.5 rounded-full">CSV</span></td>
+              <td class="px-5 py-3.5 text-center">
+                <div class="flex items-center justify-center gap-2">
+                  <button class="text-indigo-600 hover:text-indigo-700 text-xs font-medium hover:underline">View</button>
+                  <button class="text-gray-500 hover:text-gray-700 text-xs font-medium hover:underline">Download</button>
+                </div>
+              </td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="px-5 py-3.5 font-medium text-gray-900">Tenant Renewal Forecast – 2026</td>
+              <td class="px-4 py-3.5"><span class="bg-purple-100 text-purple-700 text-xs font-medium px-2 py-0.5 rounded-full">Tenant</span></td>
+              <td class="px-4 py-3.5 text-gray-600">Ahmad Al-Albaity</td>
+              <td class="px-4 py-3.5 text-gray-600">10 Jan 2026</td>
+              <td class="px-4 py-3.5 text-center"><span class="bg-red-100 text-red-700 text-xs font-medium px-2 py-0.5 rounded-full">PDF</span></td>
+              <td class="px-5 py-3.5 text-center">
+                <div class="flex items-center justify-center gap-2">
+                  <button class="text-indigo-600 hover:text-indigo-700 text-xs font-medium hover:underline">View</button>
+                  <button class="text-gray-500 hover:text-gray-700 text-xs font-medium hover:underline">Download</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
 </body>
 </html>
